@@ -21,7 +21,7 @@ jobs:
         with:
           java-distribution: graalvm
           java-version: 25
-          maven-version: 3.9.11
+          maven-version: 3.10.2
           cache-enabled: true
 
       - name: Maven build
