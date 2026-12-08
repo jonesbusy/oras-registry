@@ -19,7 +19,7 @@ jobs:
       - name: Setup Maven Action
         uses: s4u/setup-maven-action@v1.22.0
         with:
-          java-distribution: graalvm
+          java-distribution: temurin
           java-version: 25
           maven-version: 3.10.2
           cache-enabled: true
@@ -30,6 +30,6 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Maven build native
-        run: mvn --batch-mode --update-snapshots verify -Dnative
+        run: mvn --batch-mode --update-snapshots verify -Dnative -Dquarkus.native.container-build=true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
